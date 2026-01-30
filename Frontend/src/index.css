@@ -1,0 +1,200 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Poppins:wght@500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideDown{
+  animation: slideDown 0.3s ease-in-out;
+}
+
+.dark {
+  background-color: #1a202c;
+  color: #ffffff;
+}
+
+@media (max-width: 370px) {
+  .sticky-navbar {
+    position: fixed; /* Ensure it's not sticky on mobile */
+  }
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  margin-top: 60px;
+  margin: 0;
+  padding: 0;
+  background-color: rgb(255, 255, 255);
+}
+
+
+header, nav {
+  display: none;
+}
+
+/* Purchases.css */
+.purchases-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.purchases-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.purchases-header h2 {
+  font-size: 2rem;
+  color: #333;
+}
+
+.purchases-icon {
+  font-size: 2rem;
+  color: #6d28d9;
+}
+
+.purchases-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.spinner {
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #6d28d9;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.purchases-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  background-color: #fff5f5;
+  border-radius: 8px;
+  color: #e53e3e;
+}
+
+.error-icon {
+  font-size: 2rem;
+}
+
+.login-redirect-btn, .browse-books-btn {
+  padding: 0.5rem 1rem;
+  background-color: #6d28d9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.login-redirect-btn:hover, .browse-books-btn:hover {
+  background-color: #5b21b6;
+}
+
+.no-purchases {
+  text-align: center;
+  padding: 2rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.purchases-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.purchase-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.purchase-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.book-cover {
+  width: 80px;
+  height: 120px;
+  background-color: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.default-cover {
+  font-size: 2rem;
+  color: #9ca3af;
+}
+
+.book-details {
+  flex: 1;
+}
+
+.book-details h3 {
+  margin: 0 0 0.5rem 0;
+  color: #1f2937;
+}
+
+.author {
+  color: #6b7280;
+  margin: 0 0 0.5rem 0;
+}
+
+.purchase-date, .price {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin: 0.3rem 0;
+}
+
+.price {
+  font-weight: bold;
+  color: #6d28d9;
+}
